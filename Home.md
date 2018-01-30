@@ -11,7 +11,13 @@ There is also a version without the mounting pegs and instead 2 extra solder pad
 https://www.digikey.com/product-detail/en/amphenol-fci/10120045-400LF/609-4673-1-ND/4128733<br>
 (Note picture above is of the non peg version 10120045-400LF. Also the non peg version is a slightly more expensive than the peg version of the same connector.) <br>
 ### footprints and pinouts
-
+I have included KiCad libraries for both peg, non peg, and a universal symbol that will take either. If you are drawing your own symbol I arbitrary set pin one to the left most pin when looking into the connector contacts when mounted on top of a PCB surface. When 2 connectors are plugged into each other the signals twist as shown:
+| Connector 1  | Connector 2 |
+| ------------- | ------------- |
+| 1  | 4  |
+| 2  | 3  |
+| 3  | 2  |
+| 4  | 1  |
 
 
 
