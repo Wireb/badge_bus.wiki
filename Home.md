@@ -36,7 +36,7 @@ If this is not clear or you need help translating from your particular micro dro
 
 
 ## Wireless interface
-I am currently looking for opinions on wireless options. My current thoughts on requirements is low cost / power device that is available in mass quantity. Some good options out there like the ESP series but at this time we cannot get them in large enough quantities (30k+) reliably to use them in a design. As for protocol open to just about anything. WiFi, BT, LoRa others?
+I am currently looking for opinions on wireless options but they will not be ready for the 2018 season. My current thoughts on requirements is low cost / power device that is available in mass quantity. Some good options out there like the ESP series but at this time we cannot get them in large enough quantities (30k+) reliably to use them in a design. As for protocol open to just about anything. WiFi, BT, LoRa others?<br><br>Feel free to toss thoughts out on twitter. 
 
 # Software 
 
