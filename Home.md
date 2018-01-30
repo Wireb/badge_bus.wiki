@@ -28,6 +28,7 @@ This twist removes the need to have a inbound and outbound port on the badge as 
 - Pin 2 is signal ground.<br>
 - Pin 3 is signal ground.<br>
 - Pin 4 is the receive line IN to the badge. This pin must have a 1k Ohm to 10k Ohm pull up resistor to the IO bank voltage of the receiving buffer. (Most folks this will be the IO voltage of their micro controller.)<br>
+
 The theory of operation here is by using a 5V tolerant open collector driver and a pull up resistor on the receiving end the bus should automatically convert From any IO voltage under 5V to any other IO voltage under 5V. This will allow 1.8V badges to talk to 5V badges and 5V badges to talk to 3.3V badge and so on without having to add a bunch of voltage translators. <br>
 The "idle" state of the bus should be set up to be logical high (physical tristate if no other badge is plugged in) at the badge connector. <br><br>
 If this is not clear or you need help translating from your particular micro drop me a line on twitter.  
