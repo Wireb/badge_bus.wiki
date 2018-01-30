@@ -19,6 +19,7 @@ I have included KiCad physical libraries (under KiCad/pretty/FCI.pretty) for bot
 | 2  | 3  |
 | 3  | 2  |
 | 4  | 1  |
+
 This twist removes the need to have a inbound and outbound port on the badge as TX and RX will be swapped properly when plugged in. 
 
 
