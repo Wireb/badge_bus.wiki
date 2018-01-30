@@ -24,6 +24,7 @@ I have included KiCad physical libraries (under KiCad/pretty/FCI.pretty) for bot
 
 This twist removes the need to have a inbound and outbound port on the badge as TX and RX will be swapped properly when plugged in. 
 ### Logical pin out
+![](badge_bus_logical.png)
 - Pin 1 is the transmit line OUT of the badge. This pin must be driven by a open collector (can drive low or tristate only, never able to drive a high) driver that is 5v tolerant. No other pull up or pull down resistors should be connected to this net.<br>
 - Pin 2 is signal ground.<br>
 - Pin 3 is signal ground.<br>
