@@ -69,7 +69,7 @@ This byte is a bit field used to communicate status about the packet:
 | 7 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 |
 
 ### Command 
-This is the command requested to be run in the transaction. The response packet must have the same value for the command field as the request packet it is responding to. Note there is NO requirements to support any of these commands the badge maker is free to pick and choose which commands to support. Note any command not supported must respond to the command with the "command not supported" bit (3) in the status byte set. See the recommended transaction flows section below for more details. 
+This is the command requested to be run in the transaction. The response packet must have the same value for the command field as the request packet it is responding to. Note there is NO requirements to support any of these commands the badge maker is free to pick and choose which commands to support. Note any command the slave does not support must be responded to with the "command not supported" bit (3) in the status byte set. See the recommended transaction flows section below for more details. 
 
 |Command byte|abbreviation|Meaning|
 | --- | --- | --- |
