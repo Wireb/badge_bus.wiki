@@ -41,7 +41,7 @@ I am currently looking for opinions on wireless options but they will not be rea
 # Software 
 
 ## Definitions
-Master = Badge initiating the transaction. Any badge can be the master it is just used as an identifier of which badge started the transaction by sending the request packet. 
+Master = Badge initiating the transaction. Any badge can be the master it is just used as an identifier of which badge started the transaction by sending the request packet. <br>
 Slave = Badge responding to the transaction request. Any badge can be the slave it is just used as an identifier of which badge received, processed, and responded to a request packet. 
 
 ## Packet format
