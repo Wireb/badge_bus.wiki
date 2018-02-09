@@ -78,4 +78,13 @@ This is the command requested to be run in the transaction. The response packet 
 |0x03|MIDH|Makers ID human readable. This returns a string of up to 255 bytes that is the human readable name of the badge maker.|
 |0x04|BIDH|Badge ID human readable. This returns a string of up to 255 bytes that is the human readable name of the badge.|
 |0x05|BSN|Badge serial number. This returns a binary value or string of up to 255 bytes that is the unique serial number of the badge.|
+|0x06|GCN|Generic control. This command has a single byte of data with undefined meaning. The main use for this command is to allow a badge to control arbitrary functions on another. For example if someone attaches flair to a badge this command can be used by the badge to change the LED mode on the flair. But if that same badge is attached to another badge this command may allow control over a synthesizer. The master badge does not need to know what the bits do it just needs to allow the user to manipulate the bits and send the command. Note if your badge does not have a user interface on it this command does not apply to send. The returned packet should have a 0 byte payload.|
+|0x07|GSTS|Generic status. This command should get back a packet with a single byte of data with undefined meaning. The main use for this command is to allow a badge to query a functions status on another. For example if someone attaches flair to a badge this command can be used to read the value of a light sensor. But if that same badge is attached to another badge this command may read back the score out of that badge. The master badge does not need to know what the bits do it just needs to display them to the user. Note if your badge does not have a user interface on it this command does not apply to send. The data payload for this command is 0 bytes.|
+|0x08|GCNH|Generic control human readable description. This command retrieves a string up to 255 bytes that describes what the GCN bits do. The data payload for this command is 0 bytes.|
+|0x09|GSTSH|Generic status human readable description. This command retrieves a string up to 255 bytes that describes what the GSTS bits mean. The data payload for this command is 0 bytes.|
+|0x0A|ABR|Available baud rates. **To be filled out**|
+|0x0B|SBR|Set baud rate. **To be filled out**|
 |0x80 to 0xFF|BUCs|Badge unique commands. Badge maker are free to use these command IDs for anything they want as long as they conform to the overall packet format. Note since these are free for all commands it is best practice to verify the badge your communicating to is the one you expect via badge (BID) and [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs) (MID) before sending and BUCs|
+
+
+** documentation still in progress check back soon**
