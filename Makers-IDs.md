@@ -8,5 +8,5 @@ Also if you are planning on having a publicly available list of Badge IDs (model
 
 |Maker ID (hex)|Maker Name|Badge ID link|
 |---|---|---|
-|0x00|Wireb||
-|0x01|Tymkrs|| 
+|0x0000|Wireb|[Wireb's badges](https://github.com/Wireb/badge_bus/wiki/Wireb-Badge-IDs)|
+|0x0001|Tymkrs|| 
