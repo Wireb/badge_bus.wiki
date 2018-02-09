@@ -69,12 +69,12 @@ This byte is a bit field used to communicate status about the packet:
 | 7 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 |
 
 ### Command 
-This is the command requested to be run in the transaction. The response packet must have the same value for the command field as the request packet it is responding to. Note there is NO requirements to support any of these commands the badge maker is free to pick and choose which commands to support. Note any command not supported must respond to the command with the "command not supported" bit (3) in the status byte set. See the recommended transaction flows section below for more details. [Makers IDs]
+This is the command requested to be run in the transaction. The response packet must have the same value for the command field as the request packet it is responding to. Note there is NO requirements to support any of these commands the badge maker is free to pick and choose which commands to support. Note any command not supported must respond to the command with the "command not supported" bit (3) in the status byte set. See the recommended transaction flows section below for more details. 
 
 |Command byte|abbreviation|Meaning|
 | --- | --- | --- |
-|0x00|MID|Makers ID this is a 2 byte packet indicating who the badge was made by. See the [maker IDs] page for a list of [maker IDs].|
-|0x01|BID|Badge ID this is a 2 byte packet indicating the model number of the badge. See the [maker IDs] page for links to the various makers badge IDs.|
+|0x00|MID|Makers ID this is a 2 byte packet indicating who the badge was made by. See the [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs) page for a list of [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs).|
+|0x01|BID|Badge ID this is a 2 byte packet indicating the model number of the badge. See the [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs) page for links to the various makers badge IDs.|
 |0x03|MIDH|Makers ID human readable. This returns a string of up to 255 bytes that is the human readable name of the badge maker.|
 |0x04|BIDH|Badge ID human readable. This returns a string of up to 255 bytes that is the human readable name of the badge.|
 |0x05|BSN|Badge serial number. This returns a binary value or string of up to 255 bytes that is the unique serial number of the badge.|
