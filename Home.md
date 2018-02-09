@@ -56,6 +56,7 @@ These 2 bytes of "B"(0x42) are for start of packet detection. The receiver needs
 
 ### Status
 This byte is a bit field:
+
 | Bit  | Meaning if sent by master | Meaning if sent by the slave |
 | --- | --- | --- |
 | 0 | Reserved set to 0 | 1 = Packet length too long for slave's buffer (will never work), 0 = ok|
@@ -66,3 +67,5 @@ This byte is a bit field:
 | 5 | Reserved set to 0 | Reserved set to 0 |
 | 6 | Set to 0 to indicate request  | Set to 1 to indicate response |
 | 7 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 |
+
+
