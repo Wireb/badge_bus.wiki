@@ -24,7 +24,7 @@ I have included KiCad physical libraries (under KiCad/pretty/FCI.pretty) for bot
 
 This twist removes the need to have a inbound and outbound port on the badge as TX and RX will be swapped properly when plugged in. 
 ### Logical pin out
-![logical connection image](https://github.com/Wireb/badge_bus/raw/master/badge_bus_logical.png)
+![logical connection image](https://github.com/Wireb/badge_bus/Documentation/badge_bus_logical.png)
 - Pin 1 is the transmit line OUT of the badge. This pin must be driven by a open collector (can drive low or tristate only, never able to drive a high) driver that is 5v tolerant. No other pull up or pull down resistors should be connected to this net.<br>
 - Pin 2 is signal ground.<br>
 - Pin 3 is signal ground.<br>
@@ -46,4 +46,4 @@ Slave = Badge responding to the transaction request. Any badge can be the slave 
 
 ## Packet format
 Note the LSB(least significant bit, right most) of the left most byte is transmitted first.
-
+![Packet format image](https://github.com/Wireb/badge_bus/Documentation/BadgeBus_packet.png)
