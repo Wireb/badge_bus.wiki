@@ -55,7 +55,7 @@ These 2 bytes of "U"(0x55) are for synchronizing receivers on micros that suppor
 These 2 bytes of "B"(0x42) are for start of packet detection. The receiver needs to sit and wait in the idle state until two bytes of "B" are received. At this point it will transition to receiving the packet. NOTE see comments about packet length error handling in the next section about requirements on counting packet bytes before transitioning back to idle. 
 
 ### Status
-This byte is a bit field:
+This byte is a bit field used to communicate status about the packet:
 
 | Bit  | Meaning if sent by master | Meaning if sent by the slave |
 | --- | --- | --- |
@@ -68,4 +68,14 @@ This byte is a bit field:
 | 6 | Set to 0 to indicate request  | Set to 1 to indicate response |
 | 7 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 |
 
+### Command 
+This is the command requested to be run in the transaction. The response packet must have the same value for the command field as the request packet it is responding to. Note there is NO requirements to support any of these commands the badge maker is free to pick and choose which commands to support. Note any command not supported must respond to the command with the "command not supported" bit (3) in the status byte set. See the recommended transaction flows section below for more details. 
 
+|Command byte|abbreviation|Meaning|
+| --- | --- | --- |
+|0x00|MID|Makers ID this is a 2 byte packet indicating who the badge was made by. See the [maker IDs] page for a list of [maker IDs].|
+|0x01|BID|Badge ID this is a 2 byte packet indicating the model number of the badge. See the [maker IDs] page for links to the various makers badge IDs.|
+|0x03|MIDH|Makers ID human readable. This returns a string of up to 255 bytes that is the human readable name of the badge maker.|
+|0x04|BIDH|Badge ID human readable. This returns a string of up to 255 bytes that is the human readable name of the badge.|
+|0x05|BSN|Badge serial number. This returns a binary value or string of up to 255 bytes that is the unique serial number of the badge.|
+|0x80 to 0xFF|BUCs|Badge unique commands. Badge maker are free to use these command IDs for anything they want as long as they conform to the overall packet format. Note since these are free for all commands it is best practice to verify the badge your communicating to is the one you expect via badge (BID) and maker IDs (MID) before sending and BUCs|
