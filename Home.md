@@ -63,7 +63,7 @@ This byte is a bit field used to communicate status about the packet:
 | 1 | Reserved set to 0 | 1 = Packet length too long for current free space in slave's buffer (try again later), 0 = ok |
 | 2 | Reserved set to 0 | 1 = checksum was invalid, 0 = ok |
 | 3 | Reserved set to 0 | 1 = command not supported, 0 = ok |
-| 4 | Reserved set to 0 | Reserved set to 0 |
+| 4 | Reserved set to 0 | 1 = invalid data, 0 = ok |
 | 5 | Reserved set to 0 | Reserved set to 0 |
 | 6 | Set to 0 to indicate request  | Set to 1 to indicate response |
 | 7 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 |
@@ -82,11 +82,19 @@ This is the command requested to be run in the transaction. The response packet 
 |0x07|GSTS|Generic status. This command should get back a packet with a single byte of data with undefined meaning. The main use for this command is to allow a badge to query a functions status on another. For example if someone attaches flair to a badge this command can be used to read the value of a light sensor. But if that same badge is attached to another badge this command may read back the score out of that badge. The master badge does not need to know what the bits do it just needs to display them to the user. Note if your badge does not have a user interface on it this command does not apply to send. The data payload for this command is 0 bytes.|
 |0x08|GCNH|Generic control human readable description. This command retrieves a string up to 255 bytes that describes what the GCN bits do. The data payload for this command is 0 bytes.|
 |0x09|GSTSH|Generic status human readable description. This command retrieves a string up to 255 bytes that describes what the GSTS bits mean. The data payload for this command is 0 bytes.|
-|0x0A|ABR|Available baud rates. **To be filled out**|
-|0x0B|SBR|Set baud rate. **To be filled out**|
+|0x0A|ABR|Available baud rates. This command returns a 1 byte packet that is a bit field of supported baud rates of the slave. The bit values MSB to LSB are: N/A, 256000, 128000, 115200, 57600, 38400, 19200, 14400. The master badge uses this list to find the highest common denominator to for baud rate switching. The command data payload is 0 bytes.|
+|0x0B|SBR|Set baud rate. This command instructs the slave badge to change it's baud rate from the current value (default 9600) to the selected speed. The packet has a single byte of data where the bit values MSB to LSB are: N/A, 256000, 128000, 115200, 57600, 38400, 19200, 14400. If the requested speed is not supported or more than one speed is requested the slave should return a response with "invalid data" bit (4) set. If the requested speed is supported the good response packet with 0 data bytes should be sent back at the original speed and immediately afterwards the baud rate on both ends should change to the new rate. !!NOTE!! if the master does not get back a good response from the slave it should not change it's speed. Also both the master and slave MUST monitor the bus for errors (both checksum and serial port) and automatically switch back to the default speed (9600 baud) when they are detected.|
 |0x80 to 0xFF|BUCs|Badge unique commands. Badge maker are free to use these command IDs for anything they want as long as they conform to the overall packet format. Note since these are free for all commands it is best practice to verify the badge your communicating to is the one you expect via badge (BID) and [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs) (MID) before sending and BUCs|
 
 ### Length
 This is the number of data bytes in this packet. Valid values are 0 (no data bytes) to 255 (255 bytes of data). Note if the slave badge is unable to accept the requested data length it MUST keep count of the bytes (but toss them vs store for processing) and then return a response packet with the "Packet length too long for slave's buffer" bit (0) set. If the master badge gets a response packet that is too long it MUST  keep count of the bytes (but toss them vs store for processing) but, unlike the slave it does NOT return a status packet.  
 
+### Data bytes
+This is the actual data bytes of the packet. The number of bytes included are dependent on the command sent (see the Command byte above) and MUST match the number specified in the Length byte above. 
+
+### Checksum 
+This is a optional 16 bit checksum using CCITT CRC 16 poly (X^16+X^12+X^5+1) over the entire frame minus the sync bytes and checksum bytes. If the transmitter does not support calculating CRCs it MUST set the valid checksum bit (7) to 0 in the status byte and transmit 0x0000 for the checksum bytes. If the transmitter can calculate the checksum it must set the valid checksum bit (7) in the status byte and transmit the calculated checksum for the checksum bytes. 
+If the receiver cannot calculate checksum and the valid checksum bit is set it MUST receive the checksum bytes but can assume they are correct and process the packet. If the receiver can calculate checksum and the valid checksum bit is set it MUST calculate the packet checksum and toss the packet and send back a response with the "checksum was invalid" bit (2) set if the calculated value does not match the transmitted value. In either case if the valid checksum bit is NOT set the receiver must check the checksum bytes are 0x0000 and toss the packet and send back a response with the "checksum was invalid" bit (2) set if they are any other value.
+
+# recommended transaction flows
 **documentation still in progress check back soon**
