@@ -87,6 +87,6 @@ This is the command requested to be run in the transaction. The response packet 
 |0x80 to 0xFF|BUCs|Badge unique commands. Badge maker are free to use these command IDs for anything they want as long as they conform to the overall packet format. Note since these are free for all commands it is best practice to verify the badge your communicating to is the one you expect via badge (BID) and [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs) (MID) before sending and BUCs|
 
 ### Length
-This is the number of data bytes in this packet. Valid values are 0 (no data bytes) to 255 (255 bytes of data). Note if the slave badge is unable to accept the requested data length is MUST keep count of the bytes (but toss them vs store for processing) and then return a response packet 
+This is the number of data bytes in this packet. Valid values are 0 (no data bytes) to 255 (255 bytes of data). Note if the slave badge is unable to accept the requested data length it MUST keep count of the bytes (but toss them vs store for processing) and then return a response packet with the "Packet length too long for slave's buffer" bit (0) set. If the master badge gets a response packet that is too long it MUST  keep count of the bytes (but toss them vs store for processing) but, unlike the slave it does NOT return a status packet.  
 
 **documentation still in progress check back soon**
