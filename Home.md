@@ -46,4 +46,4 @@ Slave = Badge responding to the transaction request. Any badge can be the slave 
 
 ## Packet format
 Note the LSB(least significant bit, right most) of the left most byte is transmitted first.
-![Packet format image](https://github.com/Wireb/badge_bus/Documentation/BadgeBus_packet.png)
+![Packet format image](https://github.com/Wireb/badge_bus/blob/master/Documentation/BadgeBus_packet.png)
