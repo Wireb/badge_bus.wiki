@@ -47,3 +47,22 @@ Slave = Badge responding to the transaction request. Any badge can be the slave 
 ## Packet format
 Note the LSB(least significant bit, right most) of the left most byte is transmitted first.
 ![Packet format image](https://github.com/Wireb/badge_bus/blob/master/Documentation/BadgeBus_packet.png)
+
+### Sync bits
+These 2 bytes of "U"(0x55) are for synchronizing receivers on micros that support auto baud detection. These must be transmitted but the receiver must NOT check for them. Some devices consume the bytes as part of the baud detection. As such they should be ignored by the start of packet detection code. 
+
+### Header
+These 2 bytes of "B"(0x42) are for start of packet detection. The receiver needs to sit and wait in the idle state until two bytes of "B" are received. At this point it will transition to receiving the packet. NOTE see comments about packet length error handling in the next section about requirements on counting packet bytes before transitioning back to idle. 
+
+### Status
+This byte is a bit field:
+| Bit  | Meaning if sent by master | Meaning if sent by the slave |
+| --- | --- | --- |
+| 0 | Reserved set to 0 | 1 = Packet length too long for slave's buffer (will never work), 0 = ok|
+| 1 | Reserved set to 0 | 1 = Packet length too long for current free space in slave's buffer (try again later), 0 = ok |
+| 2 | Reserved set to 0 | 1 = checksum was invalid, 0 = ok |
+| 3 | Reserved set to 0 | 1 = command not supported, 0 = ok |
+| 4 | Reserved set to 0 | Reserved set to 0 |
+| 5 | Reserved set to 0 | Reserved set to 0 |
+| 6 | Set to 0 to indicate request  | Set to 1 to indicate response |
+| 7 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 | 1 = Transmitted checksum is valid, 0 = checksum set to 0x0000 |
