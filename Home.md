@@ -100,7 +100,7 @@ If the receiver cannot calculate CRCs and the valid checksum bit is set it MUST 
 ### Timeouts
 The master badge needs to have a mechanism to deal with unresponsive slaves (busy, not connected, or removed mid transmission). This can be accomplished via many methods. For my implementation I am using a simple timeout. My current timeout value is set to 2s as a fully loaded packet with 255 byte payload should only take 1/4 second to transmit at 9600 baud. This timer gets reset on every byte received to cover cases where the connection was broken mid response. When the timer times out the message is purged since it is incomplete and the badge bus engine goes back to idle. 
 
-# recommended transaction flows
+# Recommended transaction flows
 ## Master transmission flow
 ![master TX flow](https://github.com/Wireb/badge_bus/blob/master/Documentation/Master%20TX%20flow.jpg)
 ## Slave reception flow 
