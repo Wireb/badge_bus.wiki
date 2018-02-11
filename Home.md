@@ -107,4 +107,5 @@ The master badge needs to have a mechanism to deal with unresponsive slaves (bus
 NOTE save image or open it in a new window to zoom in on the detail.  
 ![slave RX flow](https://github.com/Wireb/badge_bus/blob/master/Documentation/Slave%20RX.jpg)
 ## Slave transmission flow
+![slave TX flow](https://github.com/Wireb/badge_bus/blob/master/Documentation/Slave%20TX%20flow.jpg)
 **documentation still in progress check back soon**
