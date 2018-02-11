@@ -73,7 +73,9 @@ This is the command requested to be run in the transaction. The response packet 
 
 |Command byte|abbreviation|Meaning|
 | --- | --- | --- |
-|0x00|MID|Makers ID this is a 2 byte packet indicating who the badge was made by. See the [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs) page for a list of [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs).|
+|0x00|MID|Makers ID this is a 2 byte packet indicating who the badge was made by. See the [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs) page for a list of [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs).
+- slave payload packet of 2 bytes
+- master payload packet of 0 bytes|
 |0x01|BID|Badge ID this is a 2 byte packet indicating the model number of the badge. See the [Makers IDs](https://github.com/Wireb/badge_bus/wiki/Makers-IDs) page for links to the various makers badge IDs.|
 |0x03|MIDH|Makers ID human readable. This returns a string of up to 255 bytes that is the human readable name of the badge maker.|
 |0x04|BIDH|Badge ID human readable. This returns a string of up to 255 bytes that is the human readable name of the badge.|
