@@ -109,4 +109,5 @@ NOTE save image or open it in a new window to zoom in on the detail.
 ## Slave transmission flow
 ![slave TX flow](https://github.com/Wireb/badge_bus/blob/master/Documentation/Slave%20TX%20flow.jpg)
 ## Master RX flow
+NOTE every outstanding command should have a internal timer. Every time a new valid byte is received all outstanding timers should reset to the max timeout value. If any timer hits 0 that command should be aborted and any partial buffer discarded. This indicates that the slave is not connected, stopped responding, or was disconnected mid transmission. Note any received bytes while in the "Receiver idle" state (before the first "B" is received) do NOT reset the timeouts. 
 ![masterRX flow](https://github.com/Wireb/badge_bus/blob/master/Documentation/Master%20TX%20flow.jpg)
