@@ -3,7 +3,7 @@ The main purpose of this project is to create a standard interface that all the 
 <br>
 Send any feedback via tweet or direct message to https://twitter.com/wireengineer
 
-# Hardware
+# Hardware 
 ## Wired interface
 The good folks over at QueerCon found a excellent Hermaphroditic Board to Board connector for their 2017 badge. <br/>
 ![connector](https://media.digikey.com/Photos/FCI%20Photos/10120045-400LF_sml.jpg)<br/>
