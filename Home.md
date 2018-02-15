@@ -98,7 +98,7 @@ This is a optional 16 bit CRC checksum using CCITT (0x1D0F seed) CRC 16 poly (X^
 If the receiver cannot calculate CRCs and the valid checksum bit is set it MUST receive the checksum bytes but can assume they are correct and process the packet. If the receiver can calculate CRCs and the valid checksum bit is set it MUST calculate the packet CRCs and toss the packet and send back a response with the "checksum was invalid" bit (2) set if the calculated value does not match the transmitted value. In either case if the valid checksum bit is NOT set the receiver must check the checksum bytes are 0x0000 and toss the packet and send back a response with the "checksum was invalid" bit (2) set if they are any other value.<br>
 Sample packets with proper checksums
 
-|packet type|from|packet data|
+|command|from|packet data|
 |---|---|---|
 |MID|master|0x555542428000001C8B|
 |MID|slave| TBT |
