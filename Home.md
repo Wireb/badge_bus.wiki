@@ -94,17 +94,17 @@ This is the number of data bytes in this packet. Valid values are 0 (no data byt
 This is the actual data bytes of the packet. The number of bytes included are dependent on the command sent (see the Command byte above) and MUST match the number specified in the Length byte above. 
 
 ### Checksum 
-This is a optional 16 bit CRC checksum using CCITT CRC 16 poly (X^16+X^12+X^5+1) over the entire frame minus the sync bytes and checksum bytes. If the transmitter does not support calculating CRCs it MUST set the valid checksum bit (7) to 0 in the status byte and transmit 0x0000 for the checksum bytes. If the transmitter can calculate CRCs it must set the valid checksum bit (7) in the status byte and transmit the calculated CRCs for the checksum bytes. 
+This is a optional 16 bit CRC checksum using CCITT (0x1D0F seed) CRC 16 poly (X^16+X^12+X^5+1) over the entire frame minus the sync bytes and checksum bytes. If the transmitter does not support calculating CRCs it MUST set the valid checksum bit (7) to 0 in the status byte and transmit 0x0000 for the checksum bytes. If the transmitter can calculate CRCs it must set the valid checksum bit (7) in the status byte and transmit the calculated CRCs for the checksum bytes. 
 If the receiver cannot calculate CRCs and the valid checksum bit is set it MUST receive the checksum bytes but can assume they are correct and process the packet. If the receiver can calculate CRCs and the valid checksum bit is set it MUST calculate the packet CRCs and toss the packet and send back a response with the "checksum was invalid" bit (2) set if the calculated value does not match the transmitted value. In either case if the valid checksum bit is NOT set the receiver must check the checksum bytes are 0x0000 and toss the packet and send back a response with the "checksum was invalid" bit (2) set if they are any other value.<br>
 Sample packets with proper checksums
 
 |packet type|from|packet data|
 |---|---|---|
-|MID|master|0x555542428000008B1C|
+|MID|master|0x555542428000001C8B|
 |MID|slave| TBT |
-|BID|master|0x55554242800100BA2F|
+|BID|master|0x555542428001002FBA|
 |BID|slave| TBT |
-|BSN|master|0x555542428005007EE3|
+|BSN|master|0x55554242800500E37E|
 |BSN|slave| TBT |
 
 ### Timeouts
