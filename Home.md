@@ -44,6 +44,7 @@ I am currently looking for opinions on wireless options but they will not be rea
 - Master = Badge initiating the transaction. Any badge can be the master it is just used as an identifier of which badge started the transaction by sending the request packet. <br>
 - Slave = Badge responding to the transaction request. Any badge can be the slave it is just used as an identifier of which badge received, processed, and responded to a request packet. 
 - Endian = big. This document assumes big endian for all multi byte values that are part of standard commands / packet body. Any BUC (badge unique command) can choose to use big, middle, or little endian for their data payload. 
+- Strings = Packets that contain strings as its data payload should be printed first byte in is first byte to the display. Terminating null (0x00) is not required as part of the packet data. 
 
 ## Packet format
 Note the LSB(least significant bit, right most) of the left most byte is transmitted first.
