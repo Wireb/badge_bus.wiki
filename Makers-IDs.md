@@ -1,4 +1,4 @@
-To keep Maker IDs unique this page will be used as a central repository and lookup. If you would like a ID assigned to you contact me on twitter at https://twitter.com/wireengineer via direct message. (poke me with a public message of badge follow to get me to follow you so DMs work. Did not know you need to be following someone for DMs to work...) Currently there is no charge for this as long as folks do not abuse it. (I know the trolls are coming and have a plan if needed.) 
+To keep Maker IDs unique this page will be used as a central repository and lookup. If you would like a ID assigned to you contact me on twitter at https://twitter.com/wireengineer via direct message. (poke me with a public message of "badge follow" to get me to follow you so DMs work. Did not know you need to be following someone for DMs to work...) Currently there is no charge for this as long as folks do not abuse it. (I know the trolls are coming and have a plan if needed.) 
  
 NOTE if you do not want your ID listed here please still send me a message requesting a ID number. Just put in the request that you want it unlisted and I will mark the ID used with a makers name of unlisted. 
 
