@@ -108,11 +108,11 @@ Sample packets with proper checksums
 |command|from|packet data|
 |---|---|---|
 |MID|master|0x555542428000001C8B|
-|MID|slave| 0x55554242C0000213370961 |
+|MID|slave| TBT |
 |BID|master|0x555542428001002FBA|
-|BID|slave| 0x55554242C0000212340A33 |
+|BID|slave| TBT |
 |BSN|master|0x55554242800500E37E|
-|BSN|slave| 0x55554242C00014748091FF007073FF10FFFFFF5602FFFF3302FFFF39AB |
+|BSN|slave| TBT |
 
 More information on CRC calculation can be found here: [https://www.lammertbies.nl/comm/info/crc-calculation.html](https://www.lammertbies.nl/comm/info/crc-calculation.html)
 ### Timeouts
