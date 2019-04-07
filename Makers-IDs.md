@@ -12,4 +12,5 @@ Also if you are planning on having a publicly available list of Badge IDs (model
 |0x0001|Tymkrs||
 |0X049E|AND!XOR|| 
 |0x1337|Kingpin|| 
+|0x4004|killergeek||
 |0x4242|Mr. Blinky Bling||
