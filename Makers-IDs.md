@@ -14,3 +14,4 @@ Also if you are planning on having a publicly available list of Badge IDs (model
 |0x1337|Kingpin|| 
 |0x4004|killergeek||
 |0x4242|Mr. Blinky Bling||
+|0x6502|Grey Badge||
