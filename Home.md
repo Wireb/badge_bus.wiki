@@ -5,6 +5,9 @@ Send any feedback via tweet or direct message to https://twitter.com/wireenginee
 
 # Hardware 
 ## Wired interface
+!!NOTE!!
+After having 30k of these in the wild I would not recommend this connector anymore. They are a bit fiddly to get plugged together and don't have positive board retention. Had many issue with folks ripping them off badges trying to get them plugged in. If anyone has any recomendations willing to update this documentation with a better connector. If I had to do it again would try and go IR over a physical connector. 
+
 The good folks over at QueerCon found a excellent Hermaphroditic Board to Board connector for their 2017 badge. <br/>
 ![connector](https://media.digikey.com/Photos/FCI%20Photos/10120045-400LF_sml.jpg)<br/>
 Decided to pick up the same one for the badge bus wired hardware interface. The reason I like this is the exact same connector can be on each side of the link and it has some miss plug prevention built right in. The connector is a FCI SSL RCPT & BLADE 4POS 3MM PN 10120045-401LF. Digikey stocks them in small quantities under PN 609-5015-1-ND here:<br> 
